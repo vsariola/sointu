@@ -18,6 +18,7 @@ type Compiler struct {
 	Arch        string
 	Output16Bit bool
 	RowSync     bool
+	Streaming   bool // wasm: no start function; export r() that renders one row per call
 }
 
 //go:embed templates/amd64-386/* templates/wasm/*
