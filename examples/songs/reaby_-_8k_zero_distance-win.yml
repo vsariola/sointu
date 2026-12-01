@@ -510,7 +510,7 @@ patch:
           varargs: [37, 71]
         - type: outaux
           id: 1141
-          parameters: {auxgain: 28, outgain: 128, stereo: 1}
+          parameters: {auxgain: 16, outgain: 128, stereo: 1}
     - name: Noise sweep down
       numvoices: 1
       units:

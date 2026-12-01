@@ -89,10 +89,10 @@ patch:
           parameters: {attack: 0, decay: 48, gain: 128, release: 0, stereo: 0, sustain: 0}
         - type: oscillator
           id: 1700
-          parameters: {color: 64, detune: 64, gain: 128, looplength: 1, loopstart: 640, phase: 0, samplestart: 649771, shape: 64, stereo: 0, transpose: 64, type: 4}
+          parameters: {color: 64, detune: 64, gain: 128, looplength: 1, loopstart: 640, phase: 0, samplestart: 649771, shape: 81, stereo: 0, transpose: 64, type: 4}
         - type: filter
           id: 333
-          parameters: {bandpass: 1, frequency: 45, highpass: 1, lowpass: 1, resonance: 64, stereo: 0}
+          parameters: {bandpass: 0, frequency: 64, highpass: -1, lowpass: 1, resonance: 128, stereo: 0}
         - type: mulp
           id: 263
           parameters: {stereo: 0}
@@ -102,12 +102,15 @@ patch:
         - id: 338
           parameters: {}
           comment: Output
+        - type: dbgain
+          id: 1747
+          parameters: {decibels: 70, stereo: 0}
         - type: pan
           id: 294
           parameters: {panning: 64, stereo: 0}
         - type: outaux
           id: 266
-          parameters: {auxgain: 0, outgain: 110, stereo: 1}
+          parameters: {auxgain: 0, outgain: 128, stereo: 1}
     - name: Snare sample
       comment: 'Suggested range: E-2 to C-3'
       numvoices: 1
@@ -156,10 +159,10 @@ patch:
           parameters: {bandpass: 0, frequency: 128, highpass: -1, lowpass: 1, resonance: 128, stereo: 0}
         - type: pan
           id: 5
-          parameters: {panning: 49, stereo: 0}
+          parameters: {panning: 50, stereo: 0}
         - type: outaux
           id: 1714
-          parameters: {auxgain: 0, outgain: 104, stereo: 1}
+          parameters: {auxgain: 0, outgain: 100, stereo: 1}
     - name: Crash 909
       comment: Use range C-4 to G-4
       numvoices: 1
@@ -205,22 +208,19 @@ patch:
           comment: Bass
         - type: filter
           id: 1531
-          parameters: {bandpass: -1, frequency: 9, highpass: 1, lowpass: 1, resonance: 32, stereo: 0}
-        - type: xch
-          id: 1532
-          parameters: {stereo: 0}
+          parameters: {bandpass: 0, frequency: 15, highpass: -1, lowpass: 1, resonance: 54, stereo: 1}
         - id: 1533
           parameters: {}
           comment: Crunch
         - type: filter
           id: 1539
-          parameters: {bandpass: -1, frequency: 43, highpass: 1, lowpass: 1, resonance: 40, stereo: 0}
+          parameters: {bandpass: -1, frequency: 55, highpass: 1, lowpass: 1, resonance: 63, stereo: 0}
         - type: distort
           id: 1536
-          parameters: {drive: 119, stereo: 0}
+          parameters: {drive: 121, stereo: 0}
         - type: distort
           id: 1538
-          parameters: {drive: 119, stereo: 0}
+          parameters: {drive: 121, stereo: 0}
         - type: push
           id: 1540
           parameters: {stereo: 1}
@@ -239,16 +239,16 @@ patch:
           comment: Main envelope
         - type: envelope
           id: 1
-          parameters: {attack: 10, decay: 64, gain: 15, release: 45, stereo: 1, sustain: 93}
+          parameters: {attack: 16, decay: 64, gain: 16, release: 37, stereo: 1, sustain: 64}
         - type: mulp
           id: 3
           parameters: {stereo: 1}
         - type: distort
           id: 1716
-          parameters: {drive: 111, stereo: 1}
+          parameters: {drive: 110, stereo: 1}
         - type: outaux
           id: 6
-          parameters: {auxgain: 4, outgain: 64, stereo: 1}
+          parameters: {auxgain: 14, outgain: 104, stereo: 1}
     - name: Control
       numvoices: 1
       units:
@@ -284,13 +284,13 @@ patch:
       units:
         - type: envelope
           id: 1721
-          parameters: {attack: 20, decay: 64, gain: 128, release: 54, stereo: 0, sustain: 35}
+          parameters: {attack: 0, decay: 67, gain: 128, release: 64, stereo: 0, sustain: 47}
         - type: oscillator
           id: 1722
-          parameters: {color: 128, detune: 64, gain: 128, looplength: 8712, loopstart: 3689, phase: 0, samplestart: 378096, shape: 64, stereo: 0, transpose: 56, type: 4, unison: 0}
+          parameters: {color: 128, detune: 64, gain: 128, looplength: 8712, loopstart: 3689, phase: 0, samplestart: 378096, shape: 111, stereo: 0, transpose: 56, type: 4, unison: 0}
         - type: oscillator
           id: 1241
-          parameters: {color: 128, detune: 99, gain: 128, looplength: 1750, loopstart: 918, phase: 0, samplestart: 1067219, shape: 64, stereo: 0, transpose: 54, type: 4}
+          parameters: {color: 128, detune: 90, gain: 128, looplength: 1750, loopstart: 918, phase: 0, samplestart: 1067219, shape: 112, stereo: 0, transpose: 54, type: 4}
         - type: addp
           id: 1185
           parameters: {stereo: 0}
@@ -302,11 +302,11 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: delay
           id: 1726
-          parameters: {damp: 0, dry: 85, feedback: 64, notetracking: 2, pregain: 85, stereo: 1}
+          parameters: {damp: 0, dry: 80, feedback: 33, notetracking: 2, pregain: 71, stereo: 1}
           varargs: [48, 64]
         - type: outaux
           id: 1725
-          parameters: {auxgain: 41, outgain: 128, stereo: 1}
+          parameters: {auxgain: 43, outgain: 128, stereo: 1}
     - name: Lullaby_2
       numvoices: 2
       units:
@@ -330,11 +330,11 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: delay
           id: 1730
-          parameters: {damp: 0, dry: 76, feedback: 33, notetracking: 2, pregain: 76, stereo: 1}
+          parameters: {damp: 0, dry: 82, feedback: 33, notetracking: 2, pregain: 74, stereo: 1}
           varargs: [36, 64]
         - type: outaux
           id: 174
-          parameters: {auxgain: 30, outgain: 44, stereo: 1}
+          parameters: {auxgain: 36, outgain: 64, stereo: 1}
     - name: Ride
       numvoices: 1
       units:
@@ -349,14 +349,14 @@ patch:
           parameters: {stereo: 0}
         - type: pan
           id: 1048
-          parameters: {panning: 64, stereo: 0}
+          parameters: {panning: 78, stereo: 0}
         - type: delay
           id: 1734
           parameters: {damp: 64, dry: 128, feedback: 52, notetracking: 2, pregain: 60, stereo: 1}
           varargs: [1, 36, 1, 64]
         - type: outaux
           id: 1049
-          parameters: {auxgain: 0, outgain: 72, stereo: 1}
+          parameters: {auxgain: 0, outgain: 128, stereo: 1}
     - name: Supersaw_1
       comment: Automate filter frequency for the classic trance sound
       numvoices: 5
@@ -406,13 +406,13 @@ patch:
           varargs: [420]
         - type: filter
           id: 26
-          parameters: {bandpass: 0, frequency: 128, highpass: 0, lowpass: 1, resonance: 100, stereo: 1}
+          parameters: {bandpass: -1, frequency: 128, highpass: 0, lowpass: 1, resonance: 91, stereo: 1}
         - id: 1159
           parameters: {}
           comment: Output
         - type: outaux
           id: 30
-          parameters: {auxgain: 0, outgain: 47, stereo: 1}
+          parameters: {auxgain: 0, outgain: 55, stereo: 1}
     - name: UTIL globalmastering
       numvoices: 1
       units:
@@ -443,19 +443,19 @@ patch:
           parameters: {gain: 50, stereo: 1}
         - type: filter
           id: 1171
-          parameters: {bandpass: -1, frequency: 100, highpass: -1, lowpass: 1, resonance: 128, stereo: 1}
+          parameters: {bandpass: 0, frequency: 90, highpass: -1, lowpass: 1, resonance: 128, stereo: 1}
           comment: Limit highs
         - type: filter
           id: 1166
-          parameters: {bandpass: 0, frequency: 10, highpass: -1, lowpass: 0, resonance: 76, stereo: 1}
+          parameters: {bandpass: 0, frequency: 10, highpass: -1, lowpass: 0, resonance: 64, stereo: 1}
           comment: Low cut
         - type: compressor
           id: 1694
-          parameters: {attack: 40, invgain: 80, ratio: 102, release: 40, stereo: 1, threshold: 80}
+          parameters: {attack: 42, invgain: 75, ratio: 96, release: 43, stereo: 1, threshold: 89}
         - type: mulp
           id: 1695
           parameters: {stereo: 1}
         - type: out
           id: 1172
-          parameters: {gain: 56, stereo: 1}
+          parameters: {gain: 50, stereo: 1}
           comment: Master gain

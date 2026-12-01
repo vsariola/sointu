@@ -37,7 +37,7 @@ patch:
           parameters: {attack: 80, decay: 24, gain: 87, release: 83, stereo: 0, sustain: 128}
         - type: send
           id: 13
-          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 10, unit: 0, voice: 0}
+          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 10, voice: 0}
         - type: envelope
           id: 1
           parameters: {attack: 57, decay: 0, gain: 32, release: 88, stereo: 0, sustain: 62}
@@ -60,7 +60,7 @@ patch:
         - type: delay
           id: 32
           parameters: {damp: 0, dry: 37, feedback: 41, notetracking: 2, pregain: 26, stereo: 1}
-          varargs: [52]
+          varargs: [52, 1]
         - type: outaux
           id: 6
           parameters: {auxgain: 64, outgain: 64, stereo: 1}
@@ -72,13 +72,13 @@ patch:
           parameters: {attack: 15, decay: 12, gain: 128, release: 87, stereo: 0, sustain: 29}
         - type: send
           id: 30
-          parameters: {amount: 128, port: 4, sendpop: 1, stereo: 0, target: 23, unit: 0, voice: 0}
+          parameters: {amount: 128, port: 4, sendpop: 1, stereo: 0, target: 23, voice: 0}
         - type: oscillator
           id: 46
           parameters: {color: 64, detune: 64, gain: 66, lfo: 1, phase: 23, shape: 67, stereo: 0, transpose: 41, type: 0, unison: 0}
         - type: send
           id: 47
-          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 31, unit: 0, voice: 0}
+          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 31, voice: 0}
         - type: envelope
           id: 22
           parameters: {attack: 27, decay: 15, gain: 14, release: 72, stereo: 0, sustain: 128}
@@ -108,7 +108,7 @@ patch:
           parameters: {attack: 0, decay: 64, gain: 64, release: 0, stereo: 0, sustain: 0}
         - type: send
           id: 67
-          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 35, unit: 0, voice: 0}
+          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 35, voice: 0}
         - type: envelope
           id: 34
           parameters: {attack: 36, decay: 64, gain: 128, release: 0, stereo: 0, sustain: 0}
@@ -147,7 +147,7 @@ patch:
           parameters: {attack: 4, decay: 53, gain: 64, release: 0, stereo: 0, sustain: 0}
         - type: send
           id: 60
-          parameters: {amount: 112, port: 0, sendpop: 1, stereo: 0, target: 56, unit: 0, voice: 0}
+          parameters: {amount: 112, port: 0, sendpop: 1, stereo: 0, target: 56, voice: 0}
         - type: envelope
           id: 48
           parameters: {attack: 0, decay: 62, gain: 78, release: 0, stereo: 0, sustain: 0}
@@ -183,7 +183,7 @@ patch:
           parameters: {attack: 15, decay: 69, gain: 65, release: 29, stereo: 0, sustain: 0}
         - type: send
           id: 75
-          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 76, unit: 0, voice: 0}
+          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 76, voice: 0}
         - type: envelope
           id: 68
           parameters: {attack: 18, decay: 35, gain: 37, release: 68, stereo: 0, sustain: 128}
