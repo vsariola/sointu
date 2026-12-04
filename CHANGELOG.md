@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   header file, as we cannot know their exact values during compile time without
   rendering the entire song. When using a speed unit, the user has to take
   responsibility of allocating large enough buffers. ([#241][i241])
+### Added
+- `-p` flag for `sointu-compile -arch=wasm`: the module no longer renders when
+  instantiated, but exports `r()`, which renders one row per call and returns the
+  output pointer. This allows starting playback before the whole song has been
+  rendered. The resulting module is also slightly smaller.
 
 ### Fixed
 - Send unit in Go synth could modulate only the first 32 units of an instrument,
@@ -18,9 +23,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [0.6.0]
 ### Added
 - Binary builds for sointu-play from GitHub Actions on all platforms.
-  ([#226][i226]) 
+  ([#226][i226])
 - Song corpus with songs from real intros for testing size optimizations in
-  Sointu systematically. ([#227][i227]) 
+  Sointu systematically. ([#227][i227])
 - MIDI velocity, keyboard splitting, forcing specific instrument to use
   particular MIDI channel, and ability to transpose the incoming note values.
   These settings can be configured under instrument properties. ([#124][i124],
@@ -93,7 +98,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   result. Setting both negbandpass and bandpass to 1 was previously a no-op. Old
   patch and instrument files are converted to the new format when loaded, but
   newer Sointu files should not be compiled with an old version of
-  sointu-compile.  
+  sointu-compile.
 
 ### Added
 - Signal rail that visualizes what happens in the stack, shown on the left side
