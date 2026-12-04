@@ -1,0 +1,25 @@
+name: Kick trance
+comment: 'Trance EDM kick: sine with 2-stage pitch sweep (fast click drop + body glide), drive for knock, bright click layer, mono. Tail is tuned by the note, 1 oct below it: A-3 = 55 Hz, C-4 = 65 Hz. Note length does not matter.'
+units:
+    - {id: 1, parameters: {}, comment: "Pitch sweep stage 1: +48 st falling in ~5 ms (the 'tick' into the kick)"}
+    - {type: envelope, id: 10, parameters: {attack: 0, decay: 44, sustain: 0, release: 44, gain: 128, stereo: 0}}
+    - {type: send, id: 11, parameters: {amount: 88, port: 0, sendpop: 1, target: 30, stereo: 0}}
+    - {id: 2, parameters: {}, comment: "Pitch sweep stage 2: +24 st gliding down over ~70 ms (the 'boom' of the body)"}
+    - {type: envelope, id: 20, parameters: {attack: 0, decay: 62, sustain: 0, release: 62, gain: 128, stereo: 0}}
+    - {type: send, id: 21, parameters: {amount: 76, port: 0, sendpop: 1, target: 30, stereo: 0}}
+    - {id: 3, parameters: {}, comment: "Body: sine 1 oct below the note, ~0.33 s, driven for upper harmonics ('knock' on small speakers)"}
+    - {type: oscillator, id: 30, parameters: {type: 0, transpose: 52, detune: 64, color: 128, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: envelope, id: 31, parameters: {attack: 0, decay: 74, sustain: 0, release: 74, gain: 128, stereo: 0}}
+    - {type: mulp, id: 32, parameters: {stereo: 0}}
+    - {type: dbgain, id: 33, parameters: {decibels: 76, stereo: 0}}
+    - {type: distort, id: 34, parameters: {drive: 96, stereo: 0}}
+    - {id: 4, parameters: {}, comment: "Click: ~2 ms high-passed noise tick (the trance 'snap' at ~3-6 kHz)"}
+    - {type: noise, id: 40, parameters: {gain: 128, shape: 64, stereo: 0}}
+    - {type: filter, id: 41, parameters: {frequency: 80, resonance: 110, lowpass: 0, bandpass: 1, highpass: 0, stereo: 0}}
+    - {type: envelope, id: 42, parameters: {attack: 0, decay: 38, sustain: 0, release: 38, gain: 80, stereo: 0}}
+    - {type: mulp, id: 43, parameters: {stereo: 0}}
+    - {type: addp, id: 44, parameters: {stereo: 0}}
+    - {id: 5, parameters: {}, comment: "Clean-up: DC/sub-rumble cut ~25 Hz, mono out"}
+    - {type: filter, id: 50, parameters: {frequency: 7, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 0}}
+    - {type: pan, id: 51, parameters: {panning: 64, stereo: 0}}
+    - {type: out, id: 52, parameters: {gain: 120, stereo: 1}}

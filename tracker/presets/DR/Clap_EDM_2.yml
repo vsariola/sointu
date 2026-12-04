@@ -1,0 +1,54 @@
+comment: 'EDM clap: 4 hand-claps ~11 ms apart (different spacing per side = group clap), body tail, 1.2 kHz body + presence, light drive, short room. Any note.'
+units:
+    - id: 1
+      parameters: {}
+      comment: 'Claps: ~4 ms noise burst, then a 3-tap delay repeats it -> 4 claps. L and R use own noise + own tap times = wide ''many hands'''
+    - type: envelope
+      id: 1739
+      parameters: {attack: 0, decay: 40, gain: 128, release: 40, stereo: 1, sustain: 0}
+    - type: noise
+      id: 1740
+      parameters: {gain: 128, shape: 64, stereo: 1}
+    - type: mulp
+      id: 1741
+      parameters: {stereo: 1}
+    - type: delay
+      id: 1742
+      parameters: {damp: 0, dry: 128, feedback: 0, notetracking: 0, pregain: 128, stereo: 1}
+      varargs: [470, 980, 1500, 530, 1060, 1440]
+    - id: 2
+      parameters: {}
+      comment: 'Tail: swells in under the last claps (~40 ms), decays ~0.4 s; release = decay so note length does not matter'
+    - type: envelope
+      id: 1743
+      parameters: {attack: 58, decay: 76, gain: 56, release: 76, stereo: 1, sustain: 0}
+    - type: noise
+      id: 1744
+      parameters: {gain: 128, shape: 64, stereo: 1}
+    - type: mulp
+      id: 1745
+      parameters: {stereo: 1}
+    - type: addp
+      id: 23
+      parameters: {stereo: 1}
+    - id: 3
+      parameters: {}
+      comment: 'Tone: 1.2 kHz band-pass body, cut <300 Hz, +8 dB presence at ~5 kHz, light drive for snap'
+    - type: filter
+      id: 1746
+      parameters: {bandpass: 1, frequency: 53, highpass: 0, lowpass: 0, resonance: 90, stereo: 1}
+    - type: filter
+      id: 1747
+      parameters: {bandpass: 0, frequency: 26, highpass: 1, lowpass: 0, resonance: 128, stereo: 1}
+    - type: belleq
+      id: 32
+      parameters: {bandwidth: 40, frequency: 76, gain: 77, stereo: 1}
+    - type: dbgain
+      id: 33
+      parameters: {decibels: 80, stereo: 1}
+    - type: distort
+      id: 34
+      parameters: {drive: 80, stereo: 1}
+    - type: outaux
+      id: 1748
+      parameters: {auxgain: 0, outgain: 26, stereo: 1}

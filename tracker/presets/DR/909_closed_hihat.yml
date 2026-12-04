@@ -1,0 +1,25 @@
+comment: 'Synth open hihat (909-style, no samples). Suggested note: G#3. Note-off chokes it.'
+units:
+    - {id: 1, parameters: {}, comment: "Metal: 3 ring-modulated pairs of inharmonic squares + noise"}
+    - {type: oscillator, id: 10, parameters: {type: 2, transpose: 64, detune: 64, color: 64, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: oscillator, id: 11, parameters: {type: 2, transpose: 71, detune: 52, color: 64, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: mulp, id: 12, parameters: {stereo: 0}}
+    - {type: oscillator, id: 13, parameters: {type: 2, transpose: 74, detune: 76, color: 64, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: oscillator, id: 14, parameters: {type: 2, transpose: 80, detune: 76, color: 64, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: mulp, id: 15, parameters: {stereo: 0}}
+    - {type: addp, id: 16, parameters: {stereo: 0}}
+    - {type: oscillator, id: 17, parameters: {type: 2, transpose: 81, detune: 47, color: 64, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: oscillator, id: 18, parameters: {type: 2, transpose: 88, detune: 35, color: 64, shape: 64, gain: 128, phase: 0, stereo: 0}}
+    - {type: mulp, id: 19, parameters: {stereo: 0}}
+    - {type: addp, id: 20, parameters: {stereo: 0}}
+    - {type: noise, id: 21, parameters: {gain: 90, shape: 64, stereo: 0}}
+    - {type: addp, id: 22, parameters: {stereo: 0}}
+    - {id: 2, parameters: {}, comment: "Steep high-pass (two stages, ~5.8 kHz)"}
+    - {type: filter, id: 30, parameters: {frequency: 114, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 0}}
+    - {type: filter, id: 31, parameters: {frequency: 114, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 0}}
+    - {id: 3, parameters: {}, comment: "Envelope: ~0.45 s open tail, short release = choke on note-off"}
+    - {type: envelope, id: 40, parameters: {attack: 0, decay: 61, sustain: 0, release: 50, gain: 128, stereo: 0}}
+    - {type: mulp, id: 41, parameters: {stereo: 0}}
+    - {id: 4, parameters: {}, comment: "909 grit + output"}
+    - {type: pan, id: 51, parameters: {panning: 64, stereo: 0}}
+    - {type: out, id: 52, parameters: {gain: 24, stereo: 1}}

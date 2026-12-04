@@ -1,0 +1,50 @@
+name: Additive piano
+comment: 'Synth acoustic piano (no samples): 8 stretched (inharmonic) partials, each a beating string pair, high partials decay faster, two-stage decay, hammer knock, damper release, note->pan stereo spread, small room. numvoices 8+'
+numvoices: 8
+units:
+    - {id: 1, parameters: {}, comment: "Stereo spread by pitch: low notes left, high notes right (like sitting at the keys)"}
+    - {type: loadnote, id: 2, parameters: {stereo: 0}}
+    - {type: send, id: 3, parameters: {amount: 84, port: 0, sendpop: 1, target: 90, stereo: 0}}
+    - {id: 10, parameters: {}, comment: "Partials 1-2 (fundamental + octave): ~2.5 ms rise (no click), longest decay ~4 s. Each osc = 2 detuned 'strings' -> slow beating"}
+    - {type: oscillator, id: 11, parameters: {type: 0, transpose: 64, detune: 65, color: 128, shape: 64, gain: 128, phase: 0, stereo: 0, unison: 1}}
+    - {type: oscillator, id: 12, parameters: {type: 0, transpose: 76, detune: 66, color: 128, shape: 64, gain: 80, phase: 21, stereo: 0, unison: 1}}
+    - {type: addp, id: 13, parameters: {stereo: 0}}
+    - {type: envelope, id: 14, parameters: {attack: 36, decay: 90, sustain: 0, release: 68, gain: 128, stereo: 0}}
+    - {type: mulp, id: 15, parameters: {stereo: 0}}
+    - {id: 20, parameters: {}, comment: "Partials 3-4: ~2 s. Stretched tuning (piano inharmonicity): each higher partial a few cents sharp"}
+    - {type: oscillator, id: 21, parameters: {type: 0, transpose: 83, detune: 66, color: 128, shape: 64, gain: 55, phase: 47, stereo: 0, unison: 1}}
+    - {type: oscillator, id: 22, parameters: {type: 0, transpose: 88, detune: 68, color: 128, shape: 64, gain: 42, phase: 9, stereo: 0, unison: 1}}
+    - {type: addp, id: 23, parameters: {stereo: 0}}
+    - {type: envelope, id: 24, parameters: {attack: 34, decay: 84, sustain: 0, release: 66, gain: 128, stereo: 0}}
+    - {type: mulp, id: 25, parameters: {stereo: 0}}
+    - {type: addp, id: 26, parameters: {stereo: 0}}
+    - {id: 30, parameters: {}, comment: "Partials 5-8: ~1 s, the bright attack. 7th is weak (hammer strikes near 1/7 of the string)"}
+    - {type: oscillator, id: 31, parameters: {type: 0, transpose: 92, detune: 61, color: 128, shape: 64, gain: 28, phase: 33, stereo: 0, unison: 1}}
+    - {type: oscillator, id: 32, parameters: {type: 0, transpose: 95, detune: 73, color: 128, shape: 64, gain: 20, phase: 70, stereo: 0, unison: 1}}
+    - {type: addp, id: 33, parameters: {stereo: 0}}
+    - {type: oscillator, id: 34, parameters: {type: 0, transpose: 98, detune: 55, color: 128, shape: 64, gain: 8, phase: 101, stereo: 0, unison: 1}}
+    - {type: addp, id: 35, parameters: {stereo: 0}}
+    - {type: oscillator, id: 36, parameters: {type: 0, transpose: 100, detune: 78, color: 128, shape: 64, gain: 12, phase: 15, stereo: 0, unison: 1}}
+    - {type: addp, id: 37, parameters: {stereo: 0}}
+    - {type: envelope, id: 38, parameters: {attack: 32, decay: 76, sustain: 0, release: 64, gain: 128, stereo: 0}}
+    - {type: mulp, id: 39, parameters: {stereo: 0}}
+    - {type: addp, id: 40, parameters: {stereo: 0}}
+    - {id: 50, parameters: {}, comment: "Two-stage decay: x (0.5 + 0.5*fast env) = loud 'prompt' sound for ~0.2 s, then the quieter long 'aftersound'"}
+    - {type: loadval, id: 51, parameters: {value: 96, stereo: 0}}
+    - {type: envelope, id: 52, parameters: {attack: 36, decay: 68, sustain: 0, release: 60, gain: 64, stereo: 0}}
+    - {type: addp, id: 53, parameters: {stereo: 0}}
+    - {type: mulp, id: 54, parameters: {stereo: 0}}
+    - {id: 60, parameters: {}, comment: "Hammer: soft felt thud ~500 Hz, ~1 ms rise, ~8 ms decay"}
+    - {type: noise, id: 61, parameters: {gain: 128, shape: 64, stereo: 0}}
+    - {type: filter, id: 62, parameters: {frequency: 34, resonance: 100, lowpass: 0, bandpass: 1, highpass: 0, stereo: 0}}
+    - {type: envelope, id: 63, parameters: {attack: 30, decay: 48, sustain: 0, release: 40, gain: 60, stereo: 0}}
+    - {type: mulp, id: 64, parameters: {stereo: 0}}
+    - {type: addp, id: 65, parameters: {stereo: 0}}
+    - {id: 70, parameters: {}, comment: "Soundboard-ish EQ: tame boxy ~300 Hz, a little air"}
+    - {type: filter, id: 71, parameters: {frequency: 10, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 0}}
+    - {type: belleq, id: 72, parameters: {frequency: 26, bandwidth: 40, gain: 58, stereo: 0}}
+    - {type: belleq, id: 73, parameters: {frequency: 80, bandwidth: 24, gain: 68, stereo: 0}}
+    - {id: 89, parameters: {}, comment: "Pan by pitch + small room"}
+    - {type: pan, id: 90, parameters: {panning: 64, stereo: 0}}
+    - {type: delay, id: 91, parameters: {pregain: 16, dry: 128, feedback: 104, damp: 80, notetracking: 0, stereo: 1}, varargs: [1116, 1277, 1422, 1557, 1139, 1300, 1445, 1580]}
+    - {type: out, id: 92, parameters: {gain: 20, stereo: 1}}

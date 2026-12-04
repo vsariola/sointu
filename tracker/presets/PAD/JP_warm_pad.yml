@@ -1,0 +1,103 @@
+comment: 'JP-8000 style warm pad: half-detuned 16x supersaw + octave-down saw, slow 24dB LP sweep, LFO, chorus, small reverb. Use numvoices 4+'
+units:
+    - id: 1447
+      parameters: {}
+      comment: 'Modulation: filter envelope (slow open, settles), slow cutoff LFO, chorus LFO'
+    - type: envelope
+      id: 1448
+      parameters: {attack: 76, decay: 84, gain: 128, release: 84, stereo: 0, sustain: 64}
+    - type: send
+      id: 1449
+      parameters: {amount: 80, port: 0, sendpop: 0, stereo: 0, target: 1470}
+    - type: send
+      id: 1450
+      parameters: {amount: 80, port: 0, sendpop: 1, stereo: 0, target: 1471}
+    - type: oscillator
+      id: 1451
+      parameters: {color: 128, detune: 64, gain: 128, lfo: 1, phase: 0, shape: 64, stereo: 0, transpose: 40, type: 0}
+    - type: send
+      id: 1452
+      parameters: {amount: 68, port: 0, sendpop: 0, stereo: 0, target: 1470}
+    - type: send
+      id: 1453
+      parameters: {amount: 68, port: 0, sendpop: 1, stereo: 0, target: 1471}
+    - type: oscillator
+      id: 1454
+      parameters: {color: 128, detune: 64, gain: 16, lfo: 1, phase: 0, shape: 64, stereo: 0, transpose: 30, type: 0}
+    - type: send
+      id: 1455
+      parameters: {amount: 67, port: 4, sendpop: 1, stereo: 0, target: 1476}
+    - id: 1456
+      parameters: {}
+      comment: Supersaw, half the lead's detune (pads want shimmer, not wobble)
+    - type: oscillator
+      id: 1457
+      parameters: {color: 128, detune: 90, gain: 30, phase: 0, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: oscillator
+      id: 1458
+      parameters: {color: 128, detune: 45, gain: 30, phase: 37, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: addp
+      id: 1459
+      parameters: {stereo: 1}
+    - type: oscillator
+      id: 1460
+      parameters: {color: 128, detune: 75, gain: 30, phase: 71, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: addp
+      id: 1461
+      parameters: {stereo: 1}
+    - id: 1462
+      parameters: {}
+      comment: 'Warmth: centre saw + saw one octave down (JP ''osc 2 -12'')'
+    - type: oscillator
+      id: 1463
+      parameters: {color: 128, detune: 65, gain: 50, phase: 0, shape: 64, stereo: 0, transpose: 64, type: 1, unison: 1}
+    - type: oscillator
+      id: 1464
+      parameters: {color: 128, detune: 63, gain: 50, phase: 50, shape: 64, stereo: 0, transpose: 52, type: 1, unison: 1}
+      disabled: true
+      comment: Enable if you need thicker sound
+    - type: addp
+      id: 1465
+      parameters: {stereo: 0}
+      disabled: true
+    - type: pan
+      id: 1466
+      parameters: {panning: 64, stereo: 0}
+    - type: addp
+      id: 1467
+      parameters: {stereo: 1}
+    - id: 1468
+      parameters: {}
+      comment: 24 dB low-pass (2 x 12 dB), a touch of resonance; cutoff driven by env + LFO above
+    - type: filter
+      id: 1470
+      parameters: {bandpass: 0, frequency: 48, highpass: 0, lowpass: 1, resonance: 128, stereo: 1}
+    - type: filter
+      id: 1471
+      parameters: {bandpass: 0, frequency: 81, highpass: 0, lowpass: 1, resonance: 128, stereo: 1}
+    - id: 1472
+      parameters: {}
+      comment: 'Amp: ~0.5 s fade in, full sustain, ~1.5 s release'
+    - type: envelope
+      id: 1473
+      parameters: {attack: 77, decay: 64, gain: 128, release: 87, stereo: 1, sustain: 128}
+    - type: mulp
+      id: 1474
+      parameters: {stereo: 1}
+    - id: 1475
+      parameters: {}
+      comment: 'Chorus: ~16/20 ms taps, LFO-swept (JP chorus)'
+    - type: delay
+      id: 1476
+      parameters: {damp: 0, dry: 128, feedback: 0, notetracking: 0, pregain: 110, stereo: 1}
+      varargs: [700, 890]
+    - id: 1477
+      parameters: {}
+      comment: 'Small reverb: 8 Freeverb-length combs per side (move to a send bus if you run many voices)'
+    - type: delay
+      id: 1478
+      parameters: {damp: 64, dry: 128, feedback: 108, notetracking: 0, pregain: 18, stereo: 1}
+      varargs: [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617, 1139, 1211, 1300, 1379, 1445, 1514, 1580, 1640]
+    - type: out
+      id: 1479
+      parameters: {gain: 16, stereo: 1}

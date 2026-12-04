@@ -1,0 +1,66 @@
+comment: 'Tropical house soft saw pluck: 2 stereo unison saws + octave, 24 dB LP with fast filter envelope, stereo BPM delay. Try C-4..C-5'
+units:
+    - id: 1
+      parameters: {}
+      comment: 'Filter envelope: fast snap shut = the pluck'
+    - type: envelope
+      id: 10
+      parameters: {attack: 0, decay: 64, gain: 128, release: 60, stereo: 0, sustain: 0}
+    - type: send
+      id: 11
+      parameters: {amount: 90, port: 0, sendpop: 0, stereo: 0, target: 1754}
+    - type: send
+      id: 12
+      parameters: {amount: 90, port: 0, sendpop: 1, stereo: 0, target: 1755}
+    - id: 2
+      parameters: {}
+      comment: 'Saws: 2 stereo unison stacks (8 voices/side) + quiet octave-up saw'
+    - type: oscillator
+      id: 20
+      parameters: {color: 128, detune: 84, gain: 40, phase: 0, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: oscillator
+      id: 21
+      parameters: {color: 128, detune: 50, gain: 40, phase: 45, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: addp
+      id: 22
+      parameters: {stereo: 1}
+    - type: oscillator
+      id: 1753
+      parameters: {color: 128, detune: 66, gain: 30, phase: 20, shape: 64, stereo: 0, transpose: 76, type: 1, unison: 1}
+    - type: pan
+      id: 24
+      parameters: {panning: 64, stereo: 0}
+    - type: addp
+      id: 25
+      parameters: {stereo: 1}
+    - id: 3
+      parameters: {}
+      comment: 24 dB low-pass, closed low; envelope opens it on each hit
+    - type: filter
+      id: 30
+      parameters: {bandpass: 0, frequency: 16, highpass: 1, lowpass: 0, resonance: 128, stereo: 1}
+    - type: filter
+      id: 1754
+      parameters: {bandpass: 0, frequency: 34, highpass: 0, lowpass: 1, resonance: 90, stereo: 1}
+    - type: filter
+      id: 1755
+      parameters: {bandpass: 0, frequency: 34, highpass: 0, lowpass: 1, resonance: 128, stereo: 1}
+    - id: 1756
+      parameters: {}
+      comment: 'Amp: short, no sustain'
+    - type: envelope
+      id: 40
+      parameters: {attack: 0, decay: 70, gain: 128, release: 60, stereo: 1, sustain: 0}
+    - type: mulp
+      id: 41
+      parameters: {stereo: 1}
+    - id: 5
+      parameters: {}
+      comment: 'Stereo BPM delay: L dotted 1/8, R 1/4'
+    - type: delay
+      id: 50
+      parameters: {damp: 80, dry: 128, feedback: 72, notetracking: 2, pregain: 56, stereo: 1}
+      varargs: [36, 48]
+    - type: outaux
+      id: 1757
+      parameters: {auxgain: 6, outgain: 40, stereo: 1}

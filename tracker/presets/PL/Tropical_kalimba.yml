@@ -1,0 +1,45 @@
+comment: 'Tropical house kalimba/steel-ish bell: 2-op phase modulation, inharmonic 3.5:1 ratio, index decays fast. Try C-5..C-6'
+units:
+    - id: 1
+      parameters: {}
+      comment: 'Modulator: sine at 3.5x (+21.7 st), its envelope = brightness that dies away'
+    - type: envelope
+      id: 10
+      parameters: {attack: 0, decay: 62, gain: 128, release: 56, stereo: 0, sustain: 0}
+    - type: oscillator
+      id: 11
+      parameters: {color: 128, detune: 108, gain: 128, phase: 0, shape: 64, stereo: 0, transpose: 85, type: 0}
+    - type: mulp
+      id: 12
+      parameters: {stereo: 0}
+    - type: send
+      id: 13
+      parameters: {amount: 78, port: 2, sendpop: 1, stereo: 0, target: 21}
+    - id: 2
+      parameters: {}
+      comment: 'Carrier: sine, phase-modulated by the above'
+    - type: envelope
+      id: 20
+      parameters: {attack: 4, decay: 74, gain: 128, release: 66, stereo: 0, sustain: 0}
+    - type: oscillator
+      id: 21
+      parameters: {color: 128, detune: 64, gain: 128, phase: 0, shape: 64, stereo: 0, transpose: 64, type: 0}
+    - type: mulp
+      id: 22
+      parameters: {stereo: 0}
+    - id: 3
+      parameters: {}
+      comment: Gentle top roll-off + stereo BPM delay
+    - type: filter
+      id: 30
+      parameters: {bandpass: 0, frequency: 110, highpass: 0, lowpass: 1, resonance: 128, stereo: 0}
+    - type: pan
+      id: 40
+      parameters: {panning: 64, stereo: 0}
+    - type: delay
+      id: 41
+      parameters: {damp: 80, dry: 128, feedback: 72, notetracking: 2, pregain: 56, stereo: 1}
+      varargs: [36, 48]
+    - type: outaux
+      id: 1739
+      parameters: {auxgain: 9, outgain: 64, stereo: 1}

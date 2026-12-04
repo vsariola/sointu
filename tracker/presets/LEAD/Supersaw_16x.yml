@@ -1,0 +1,59 @@
+comment: 4 stereo saws x 4 unison = 16 voices per side (32 distinct pitches L+R) + mono centre saw
+units:
+    - id: 2
+      parameters: {}
+      comment: 'Supersaw: each stereo osc = 4 unison voices per side, R side gets mirrored detune'
+    - type: oscillator
+      id: 2093
+      parameters: {color: 128, detune: 115, gain: 30, phase: 0, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: oscillator
+      id: 2094
+      parameters: {color: 128, detune: 26, gain: 30, phase: 37, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: addp
+      id: 2095
+      parameters: {stereo: 1}
+    - type: oscillator
+      id: 2136
+      parameters: {color: 128, detune: 86, gain: 30, phase: 71, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: addp
+      id: 2137
+      parameters: {stereo: 1}
+    - type: oscillator
+      id: 25
+      parameters: {color: 128, detune: 51, gain: 30, phase: 101, shape: 64, stereo: 1, transpose: 64, type: 1, unison: 3}
+    - type: addp
+      id: 26
+      parameters: {stereo: 1}
+    - id: 3
+      parameters: {}
+      comment: 'Centre saw (the JP-8000 ''mix'' knob: louder = less washy)'
+    - type: oscillator
+      id: 2096
+      parameters: {color: 128, detune: 65, gain: 128, phase: 0, shape: 64, stereo: 0, transpose: 64, type: 1, unison: 1}
+    - type: pan
+      id: 2097
+      parameters: {panning: 64, stereo: 0}
+    - type: addp
+      id: 32
+      parameters: {stereo: 1}
+    - id: 2098
+      parameters: {}
+      comment: 'Tone: high-pass the mud, low-pass the fizz'
+    - type: filter
+      id: 40
+      parameters: {bandpass: 0, frequency: 18, highpass: 1, lowpass: 0, resonance: 128, stereo: 1}
+    - type: filter
+      id: 41
+      parameters: {bandpass: 0, frequency: 110, highpass: 0, lowpass: 1, resonance: 128, stereo: 1}
+    - id: 5
+      parameters: {}
+      comment: Apply envelope + out
+    - type: envelope
+      id: 2092
+      parameters: {attack: 23, decay: 59, gain: 128, release: 66, stereo: 1, sustain: 99}
+    - type: mulp
+      id: 50
+      parameters: {stereo: 1}
+    - type: out
+      id: 2099
+      parameters: {gain: 26, stereo: 1}
