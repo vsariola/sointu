@@ -1,5 +1,23 @@
 comment: 'EDM snare: pitched 2-mode body with pitch drop, stereo bright snare-wire noise, click, glue drive, short plate. Body is tuned by the note: C-4 = ~196 Hz. Note length does not matter.'
 units:
+    - id: 3
+      parameters: {}
+      comment: 'Snare wires: stereo noise, high-passed ~1.5 kHz, +6 dB at ~6 kHz, ~0.3 s, +9 dB'
+    - type: noise
+      id: 1775
+      parameters: {gain: 17, shape: 64, stereo: 1}
+    - type: filter
+      id: 1776
+      parameters: {bandpass: 0, frequency: 27, highpass: 1, lowpass: 0, resonance: 128, stereo: 1}
+    - type: belleq
+      id: 32
+      parameters: {bandwidth: 40, frequency: 55, gain: 76, stereo: 1}
+    - type: envelope
+      id: 33
+      parameters: {attack: 0, decay: 74, gain: 128, release: 74, stereo: 1, sustain: 0}
+    - type: mulp
+      id: 34
+      parameters: {stereo: 1}
     - id: 1
       parameters: {}
       comment: 'Pitch drop: body starts ~+12 st and falls in ~20 ms (the ''punch'')'
@@ -36,39 +54,21 @@ units:
     - type: pan
       id: 1774
       parameters: {panning: 64, stereo: 0}
-    - id: 3
-      parameters: {}
-      comment: 'Snare wires: stereo noise, high-passed ~1.5 kHz, +6 dB at ~6 kHz, ~0.3 s, +9 dB'
-    - type: noise
-      id: 1775
-      parameters: {gain: 17, shape: 64, stereo: 1}
-    - type: filter
-      id: 1776
-      parameters: {bandpass: 0, frequency: 27, highpass: 1, lowpass: 0, resonance: 128, stereo: 1}
-    - type: belleq
-      id: 32
-      parameters: {bandwidth: 40, frequency: 55, gain: 76, stereo: 1}
-    - type: envelope
-      id: 33
-      parameters: {attack: 0, decay: 74, gain: 128, release: 74, stereo: 1, sustain: 0}
-    - type: mulp
-      id: 34
-      parameters: {stereo: 1}
     - type: addp
       id: 1778
       parameters: {stereo: 1}
     - id: 1779
       parameters: {}
-      comment: 'Click: ~1 ms bright tick'
-    - type: noise
-      id: 1780
-      parameters: {gain: 128, shape: 110, stereo: 1}
+      comment: 'Click: ~1 ms bright tick (envelope drives the noise gain)'
     - type: envelope
       id: 1782
-      parameters: {attack: 0, decay: 40, gain: 100, release: 34, stereo: 1, sustain: 0}
-    - type: mulp
-      id: 1783
-      parameters: {stereo: 1}
+      parameters: {attack: 0, decay: 40, gain: 100, release: 34, stereo: 0, sustain: 0}
+    - type: send
+      id: 1781
+      parameters: {amount: 128, port: 1, sendpop: 1, stereo: 0, target: 1780}
+    - type: noise
+      id: 1780
+      parameters: {gain: 0, shape: 110, stereo: 1}
     - type: addp
       id: 1784
       parameters: {stereo: 1}
