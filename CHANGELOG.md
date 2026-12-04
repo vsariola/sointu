@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   rendering the entire song. When using a speed unit, the user has to take
   responsibility of allocating large enough buffers. ([#241][i241])
 
+### Fixed
+- Send unit in Go synth could modulate only the first 32 units of an instrument,
+  not 63 like the native synth
+
 ## [0.6.0]
 ### Added
 - Binary builds for sointu-play from GitHub Actions on all platforms.

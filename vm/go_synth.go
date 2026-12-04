@@ -400,7 +400,7 @@ func (s *GoSynth) Render(buffer sointu.AudioBuffer, maxtime int) (samples int, r
 					addr -= 0x8010
 					targetVoice = &synth.voices[addr>>10]
 				}
-				unitIndex := ((addr & 0x01F0) >> 4) - 1
+				unitIndex := ((addr & 0x03F0) >> 4) - 1
 				port := addr & 7
 				amount := params[0]*2 - 1
 				for i := 0; i < channels; i++ {
