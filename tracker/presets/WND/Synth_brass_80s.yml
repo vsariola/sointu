@@ -1,0 +1,35 @@
+name: Synth brass
+comment: '80s poly synth brass (Jupiter/OB style): detuned stereo saws + sub, 24 dB LP with the brass "blat" filter envelope, key tracking, small pitch rise. Use numvoices 4+, chords around C-4..C-5'
+numvoices: 4
+units:
+    - {id: 1, parameters: {}, comment: "Filter envelope: opens over ~50 ms, falls back to ~half = the brass 'blat'"}
+    - {type: envelope, id: 10, parameters: {attack: 60, decay: 72, sustain: 70, release: 70, gain: 128, stereo: 0}}
+    - {type: send, id: 11, parameters: {amount: 92, port: 0, sendpop: 0, target: 61, stereo: 0}}
+    - {type: send, id: 12, parameters: {amount: 92, port: 0, sendpop: 1, target: 62, stereo: 0}}
+    - {id: 2, parameters: {}, comment: "Key tracking: higher notes open the filter more (~60 %)"}
+    - {type: loadnote, id: 13, parameters: {stereo: 0}}
+    - {type: send, id: 14, parameters: {amount: 100, port: 0, sendpop: 0, target: 61, stereo: 0}}
+    - {type: send, id: 15, parameters: {amount: 100, port: 0, sendpop: 1, target: 62, stereo: 0}}
+    - {id: 3, parameters: {}, comment: "Pitch: starts ~0.5 st flat, rises in ~40 ms (lip attack)"}
+    - {type: envelope, id: 16, parameters: {attack: 0, decay: 58, sustain: 0, release: 40, gain: 32, stereo: 0}}
+    - {type: send, id: 17, parameters: {amount: 63, port: 0, sendpop: 0, target: 30, stereo: 0}}
+    - {type: send, id: 18, parameters: {amount: 63, port: 0, sendpop: 0, target: 31, stereo: 0}}
+    - {type: send, id: 19, parameters: {amount: 63, port: 0, sendpop: 1, target: 33, stereo: 0}}
+    - {id: 4, parameters: {}, comment: "Oscillators: 2 detuned stereo saws (+-~7 cents, mirrored L/R) + square sub an octave down"}
+    - {type: oscillator, id: 30, parameters: {type: 1, color: 128, transpose: 64, detune: 69, phase: 0,  shape: 64, gain: 64, stereo: 1, unison: 1}}
+    - {type: oscillator, id: 31, parameters: {type: 1, color: 128, transpose: 64, detune: 57, phase: 40, shape: 64, gain: 64, stereo: 1, unison: 1}}
+    - {type: addp, id: 32, parameters: {stereo: 1}}
+    - {type: oscillator, id: 33, parameters: {type: 2, color: 64, transpose: 52, detune: 64, phase: 0, shape: 64, gain: 30, stereo: 0, unison: 0}}
+    - {type: pan, id: 34, parameters: {panning: 64, stereo: 0}}
+    - {type: addp, id: 35, parameters: {stereo: 1}}
+    - {type: distort, id: 36, parameters: {drive: 76, stereo: 1}}
+    - {id: 6, parameters: {}, comment: "24 dB low-pass, closed fairly low; envelope + key tracking open it"}
+    - {type: filter, id: 60, parameters: {frequency: 14, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 1}}
+    - {type: filter, id: 61, parameters: {frequency: 32, resonance: 100, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {type: filter, id: 62, parameters: {frequency: 32, resonance: 128, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {id: 7, parameters: {}, comment: "Amp: ~25 ms attack, high sustain, ~0.25 s release"}
+    - {type: envelope, id: 70, parameters: {attack: 54, decay: 70, sustain: 112, release: 72, gain: 128, stereo: 1}}
+    - {type: mulp, id: 71, parameters: {stereo: 1}}
+    - {id: 8, parameters: {}, comment: "Small room"}
+    - {type: delay, id: 80, parameters: {pregain: 14, dry: 128, feedback: 100, damp: 70, notetracking: 0, stereo: 1}, varargs: [1116, 1277, 1422, 1557, 1139, 1300, 1445, 1580]}
+    - {type: out, id: 81, parameters: {gain: 24, stereo: 1}}

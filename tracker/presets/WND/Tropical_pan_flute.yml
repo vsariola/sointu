@@ -1,0 +1,126 @@
+comment: 'Tropical house pan flute (no samples): sine + weak harmonics, pitch-tracked breath, chiff, pitch scoop, delayed vibrato, BPM delay + small room. Try C-5..C-6'
+units:
+    - id: 1
+      parameters: {}
+      comment: 'Pitch scoop: starts ~2 st flat, slides up in ~50 ms'
+    - type: envelope
+      id: 10
+      parameters: {attack: 0, decay: 60, gain: 128, release: 40, stereo: 0, sustain: 0}
+    - type: send
+      id: 11
+      parameters: {amount: 63, port: 0, sendpop: 0, stereo: 0, target: 30}
+    - type: send
+      id: 12
+      parameters: {amount: 63, port: 0, sendpop: 0, stereo: 0, target: 31}
+    - type: send
+      id: 13
+      parameters: {amount: 63, port: 0, sendpop: 1, stereo: 0, target: 41}
+    - id: 2
+      parameters: {}
+      comment: 'Delayed vibrato: ~5.6 Hz, fades in over ~0.5 s, ~+-0.2 st'
+    - type: envelope
+      id: 20
+      parameters: {attack: 78, decay: 64, gain: 128, release: 60, stereo: 0, sustain: 128}
+    - type: oscillator
+      id: 21
+      parameters: {color: 128, detune: 64, gain: 13, lfo: 1, phase: 0, shape: 64, stereo: 0, transpose: 85, type: 0}
+    - type: mulp
+      id: 22
+      parameters: {stereo: 0}
+    - type: send
+      id: 23
+      parameters: {amount: 65, port: 0, sendpop: 0, stereo: 0, target: 30}
+    - type: send
+      id: 24
+      parameters: {amount: 65, port: 0, sendpop: 0, stereo: 0, target: 31}
+    - type: send
+      id: 25
+      parameters: {amount: 65, port: 0, sendpop: 1, stereo: 0, target: 41}
+    - id: 3
+      parameters: {}
+      comment: 'Tone: near-pure sine + a little octave (pan pipes are almost sine)'
+    - type: oscillator
+      id: 30
+      parameters: {color: 128, detune: 66, gain: 110, phase: 0, shape: 64, stereo: 0, transpose: 64, type: 0, unison: 0}
+    - type: oscillator
+      id: 31
+      parameters: {color: 128, detune: 64, gain: 30, phase: 20, shape: 64, stereo: 0, transpose: 76, type: 0}
+    - type: addp
+      id: 32
+      parameters: {stereo: 0}
+    - id: 4
+      parameters: {}
+      comment: 'Breath: (a) faint noise band hugging the pitch: noise low-passed FIRST, then ring-modulated by a sine at the note; (b) airy hiss around 2-6 kHz'
+    - type: noise
+      id: 40
+      parameters: {gain: 128, shape: 46, stereo: 0}
+    - type: filter
+      id: 43
+      parameters: {bandpass: 0, frequency: 40, highpass: 0, lowpass: 1, resonance: 128, stereo: 0}
+    - type: oscillator
+      id: 41
+      parameters: {color: 128, detune: 64, gain: 128, phase: 0, shape: 64, stereo: 0, transpose: 81, type: 0}
+    - type: mulp
+      id: 42
+      parameters: {stereo: 0}
+    - type: dbgain
+      id: 44
+      parameters: {decibels: 53, stereo: 0}
+    - type: noise
+      id: 46
+      parameters: {gain: 64, shape: 39, stereo: 0}
+    - type: filter
+      id: 47
+      parameters: {bandpass: 1, frequency: 63, highpass: 0, lowpass: 0, resonance: 128, stereo: 0}
+    - type: gain
+      id: 49
+      parameters: {gain: 13, stereo: 0}
+    - type: addp
+      id: 48
+      parameters: {stereo: 0}
+    - type: filter
+      id: 45
+      parameters: {bandpass: 0, frequency: 30, highpass: 1, lowpass: 0, resonance: 128, stereo: 0}
+    - type: addp
+      id: 39
+      parameters: {stereo: 0}
+    - id: 5
+      parameters: {}
+      comment: 'Amp: soft ~35 ms blow-in, near-full sustain, ~0.1 s release'
+    - type: envelope
+      id: 50
+      parameters: {attack: 57, decay: 70, gain: 128, release: 66, stereo: 0, sustain: 118}
+    - type: mulp
+      id: 51
+      parameters: {stereo: 0}
+    - id: 6
+      parameters: {}
+      comment: 'Chiff: short breathy burst at note start'
+    - type: noise
+      id: 60
+      parameters: {gain: 128, shape: 39, stereo: 0}
+    - type: filter
+      id: 61
+      parameters: {bandpass: 1, frequency: 50, highpass: 0, lowpass: 0, resonance: 80, stereo: 0}
+    - type: envelope
+      id: 62
+      parameters: {attack: 21, decay: 51, gain: 40, release: 40, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 63
+      parameters: {stereo: 0}
+    - type: addp
+      id: 64
+      parameters: {stereo: 0}
+    - id: 7
+      parameters: {}
+      comment: 'FX: BPM delay (L dotted 1/8, R 1/4) + small room'
+    - type: pan
+      id: 70
+      parameters: {panning: 64, stereo: 0}
+    - type: delay
+      id: 71
+      parameters: {damp: 90, dry: 128, feedback: 64, notetracking: 2, pregain: 50, stereo: 1}
+      varargs: [36, 48]
+    - type: outaux
+      id: 1739
+      parameters: {auxgain: 9, outgain: 100, stereo: 1}

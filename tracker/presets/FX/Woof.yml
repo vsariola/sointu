@@ -1,0 +1,29 @@
+units:
+    - {id: 1, parameters: {}, comment: "Pitch + formant envelope"}
+    - {type: envelope, id: 10, parameters: {attack: 44, decay: 64, sustain: 0, release: 50, gain: 128, stereo: 0}}
+    - {type: send, id: 11, parameters: {amount: 69, port: 0, sendpop: 0, target: 30, stereo: 0}}   # ~+10 st on osc1
+    - {type: send, id: 12, parameters: {amount: 69, port: 0, sendpop: 0, target: 31, stereo: 0}}   # osc2
+    - {type: send, id: 13, parameters: {amount: 72, port: 0, sendpop: 0, target: 40, stereo: 0}}   # formant 1 sweep
+    - {type: send, id: 14, parameters: {amount: 72, port: 0, sendpop: 1, target: 41, stereo: 0}}   # formant 2 sweep
+    - {id: 2, parameters: {}, comment: "Rasp (pitch jitter)"}
+    - {type: noise, id: 20, parameters: {gain: 128, shape: 64, stereo: 0}}
+    - {type: send, id: 21, parameters: {amount: 66, port: 0, sendpop: 0, target: 30, stereo: 0}}
+    - {type: send, id: 22, parameters: {amount: 66, port: 0, sendpop: 1, target: 31, stereo: 0}}
+    - {id: 3, parameters: {}, comment: "Voice source"}
+    - {type: oscillator, id: 30, parameters: {type: 1, transpose: 64, detune: 64, color: 100, shape: 64, gain: 100, phase: 0, stereo: 0}}
+    - {type: oscillator, id: 31, parameters: {type: 2, transpose: 64, detune: 70, color: 50, shape: 64, gain: 70, phase: 0, stereo: 0}}
+    - {type: addp, id: 32, parameters: {stereo: 0}}
+    - {type: noise, id: 33, parameters: {gain: 40, shape: 64, stereo: 0}}
+    - {type: addp, id: 34, parameters: {stereo: 0}}
+    - {type: distort, id: 35, parameters: {drive: 90, stereo: 0}}
+    - {id: 4, parameters: {}, comment: "Formants (~600 Hz + ~1.2 kHz)"}
+    - {type: push, id: 39, parameters: {stereo: 0}}
+    - {type: filter, id: 40, parameters: {frequency: 40, resonance: 40, lowpass: 0, bandpass: 1, highpass: 0, stereo: 0}}
+    - {type: xch, id: 42, parameters: {stereo: 0}}
+    - {type: filter, id: 41, parameters: {frequency: 56, resonance: 48, lowpass: 0, bandpass: 1, highpass: 0, stereo: 0}}
+    - {type: addp, id: 43, parameters: {stereo: 0}}
+    - {id: 5, parameters: {}, comment: "Amp envelope + out"}
+    - {type: envelope, id: 50, parameters: {attack: 32, decay: 68, sustain: 0, release: 50, gain: 128, stereo: 0}}
+    - {type: mulp, id: 51, parameters: {stereo: 0}}
+    - {type: pan, id: 52, parameters: {panning: 64, stereo: 0}}
+    - {type: out, id: 53, parameters: {gain: 64, stereo: 1}}

@@ -1,0 +1,31 @@
+name: Distorted guitar palm muted
+comment: 'Palm-muted true-stereo Karplus-Strong distorted guitar (chugs): heavily damped short strings, softer pick, low-end bump, self-decaying gate. L and R are separate "takes" (own pick noise, own detuned string pair, own amp+cab path), R plays ~6 ms late. Power chords: root + 7 + 12 st, E-2 (note 52) range'
+numvoices: 4
+units:
+    - {id: 1, parameters: {}, comment: "Pick: softer (darker) ~20 ms burst, independent noise per side (stereo noise = two different noise streams)"}
+    - {type: envelope, id: 2, parameters: {attack: 0, decay: 50, sustain: 0, release: 0, gain: 128, stereo: 1}}
+    - {type: noise, id: 3, parameters: {gain: 128, shape: 64, stereo: 1}}
+    - {type: mulp, id: 4, parameters: {stereo: 1}}
+    - {type: filter, id: 5, parameters: {frequency: 60, resonance: 128, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {id: 6, parameters: {}, comment: "Strings (palm on the bridge): feedback 0.94 + heavy damping = dull, short notes; 2 KS loops per side, L tuned ~ -2/+2 cents, R ~ -4/+4 cents -> different beating per side"}
+    - {type: delay, id: 7, parameters: {pregain: 128, dry: 24, feedback: 120, damp: 90, notetracking: 1, stereo: 1}, varargs: [10800, 10775, 10812, 10762]}
+    - {id: 8, parameters: {}, comment: "Pre-EQ into the amp: cut flub below ~60 Hz, push ~800 Hz mids"}
+    - {type: filter, id: 9, parameters: {frequency: 11, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 1}}
+    - {type: belleq, id: 10, parameters: {frequency: 30, bandwidth: 46, gain: 68, stereo: 1}}
+    - {id: 11, parameters: {}, comment: "Amp: +12 dB then two soft-clip stages, per side"}
+    - {type: dbgain, id: 12, parameters: {decibels: 83, stereo: 1}}
+    - {type: distort, id: 13, parameters: {drive: 112, stereo: 1}}
+    - {type: distort, id: 14, parameters: {drive: 100, stereo: 1}}
+    - {id: 15, parameters: {}, comment: "Cab sim: 12 dB HP ~60 Hz, 24 dB LP ~4.2 kHz with a resonant bump, slight 400 Hz scoop, light 2.5 kHz presence, +4 dB chug bump ~110 Hz"}
+    - {type: filter, id: 16, parameters: {frequency: 11, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 1}}
+    - {type: filter, id: 17, parameters: {frequency: 98, resonance: 96, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {type: filter, id: 18, parameters: {frequency: 98, resonance: 128, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {type: belleq, id: 19, parameters: {frequency: 22, bandwidth: 32, gain: 58, stereo: 1}}
+    - {type: belleq, id: 20, parameters: {frequency: 54, bandwidth: 32, gain: 66, stereo: 1}}
+    - {type: belleq, id: 28, parameters: {frequency: 11, bandwidth: 40, gain: 71, stereo: 1}}
+    - {id: 21, parameters: {}, comment: "Palm gate: decays to ~ -10 dB in ~0.25 s even when held; release mutes fast"}
+    - {type: envelope, id: 22, parameters: {attack: 0, decay: 70, sustain: 40, release: 58, gain: 128, stereo: 1}}
+    - {type: mulp, id: 23, parameters: {stereo: 1}}
+    - {id: 24, parameters: {}, comment: "Player timing: R take ~6 ms behind L (set varargs to [1, 1] for tight)"}
+    - {type: delay, id: 26, parameters: {pregain: 128, dry: 0, feedback: 0, damp: 0, notetracking: 0, stereo: 1}, varargs: [1, 265]}
+    - {type: out, id: 27, parameters: {gain: 17, stereo: 1}}

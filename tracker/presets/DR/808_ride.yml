@@ -1,0 +1,28 @@
+comment: 'Synth ride (808-style). Suggested note: G#-3'
+units:
+    - {id: 1, parameters: {}, comment: "Six inharmonic square oscillators (808 ratios)"}
+    - {type: oscillator, id: 10, parameters: {type: 2, transpose: 64, detune: 64, color: 64, shape: 64, gain: 40, phase: 0, stereo: 0}}
+    - {type: oscillator, id: 11, parameters: {type: 2, transpose: 71, detune: 52, color: 64, shape: 64, gain: 40, phase: 0, stereo: 0}}
+    - {type: addp, id: 12, parameters: {stereo: 0}}
+    - {type: oscillator, id: 13, parameters: {type: 2, transpose: 74, detune: 76, color: 64, shape: 64, gain: 40, phase: 0, stereo: 0}}
+    - {type: addp, id: 14, parameters: {stereo: 0}}
+    - {type: oscillator, id: 15, parameters: {type: 2, transpose: 80, detune: 76, color: 64, shape: 64, gain: 40, phase: 0, stereo: 0}}
+    - {type: addp, id: 16, parameters: {stereo: 0}}
+    - {type: oscillator, id: 17, parameters: {type: 2, transpose: 81, detune: 47, color: 64, shape: 64, gain: 40, phase: 0, stereo: 0}}
+    - {type: addp, id: 18, parameters: {stereo: 0}}
+    - {type: oscillator, id: 19, parameters: {type: 2, transpose: 88, detune: 35, color: 64, shape: 64, gain: 40, phase: 0, stereo: 0}}
+    - {type: addp, id: 20, parameters: {stereo: 0}}
+    - {id: 2, parameters: {}, comment: "Split: long shimmer (HP) + short stick ping (BP)"}
+    - {type: push, id: 30, parameters: {stereo: 0}}
+    - {type: filter, id: 31, parameters: {frequency: 117, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 0}}
+    - {type: envelope, id: 32, parameters: {attack: 0, decay: 86, sustain: 0, release: 80, gain: 128, stereo: 0}}
+    - {type: mulp, id: 33, parameters: {stereo: 0}}
+    - {type: xch, id: 34, parameters: {stereo: 0}}
+    - {type: filter, id: 35, parameters: {frequency: 90, resonance: 60, lowpass: 0, bandpass: 1, highpass: 0, stereo: 0}}
+    - {type: envelope, id: 36, parameters: {attack: 0, decay: 66, sustain: 0, release: 66, gain: 100, stereo: 0}}
+    - {type: mulp, id: 37, parameters: {stereo: 0}}
+    - {type: addp, id: 38, parameters: {stereo: 0}}
+    - {id: 3, parameters: {}, comment: "Clean-up + output"}
+    - {type: filter, id: 40, parameters: {frequency: 80, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 0}}
+    - {type: pan, id: 41, parameters: {panning: 64, stereo: 0}}
+    - {type: out, id: 42, parameters: {gain: 64, stereo: 1}}

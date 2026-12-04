@@ -1,70 +1,34 @@
+name: Brass 2
+comment: 'Punchy synth brass stab: detuned saws + pulse body, fast "blat" filter envelope, short pitch scoop, tight amp envelope. Use numvoices 4+, chords around C-3..C-5'
+numvoices: 4
 units:
-    - id: 228
-      parameters: {}
-      comment: Main envelopes
-    - type: envelope
-      id: 163
-      parameters: {attack: 24, decay: 128, gain: 64, release: 57, stereo: 1, sustain: 114}
-    - type: envelope
-      id: 215
-      parameters: {attack: 0, decay: 69, gain: 64, release: 66, stereo: 1, sustain: 42}
-    - type: mulp
-      id: 216
-      parameters: {stereo: 1}
-    - id: 229
-      parameters: {}
-      comment: Main oscillators
-    - type: oscillator
-      id: 164
-      parameters: {color: 64, detune: 64, gain: 128, lfo: 0, phase: 64, shape: 101, stereo: 1, transpose: 64, type: 1, unison: 3}
-    - type: distort
-      id: 217
-      parameters: {drive: 60, stereo: 1}
-    - type: add
-      id: 214
-      parameters: {stereo: 1}
-    - type: oscillator
-      id: 165
-      parameters: {color: 70, detune: 72, gain: 128, lfo: 0, phase: 16, shape: 40, stereo: 1, transpose: 76, type: 1, unison: 3}
-    - type: distort
-      id: 223
-      parameters: {drive: 60, stereo: 1}
-    - type: addp
-      id: 166
-      parameters: {stereo: 1}
-    - type: distort
-      id: 221
-      parameters: {drive: 61, stereo: 1}
-    - type: mulp
-      id: 167
-      parameters: {stereo: 1}
-    - id: 227
-      parameters: {}
-      comment: Effects & output
-    - type: compressor
-      id: 224
-      parameters: {attack: 14, invgain: 97, ratio: 38, release: 61, stereo: 1, threshold: 27}
-    - type: mulp
-      id: 222
-      parameters: {stereo: 1}
-    - type: filter
-      id: 225
-      parameters: {bandpass: 1, frequency: 37, highpass: 1, lowpass: 1, resonance: 55, stereo: 1}
-    - type: filter
-      id: 218
-      parameters: {bandpass: 1, frequency: 80, highpass: -1, lowpass: 1, resonance: 99, stereo: 1}
-    - type: pan
-      id: 168
-      parameters: {panning: 50, stereo: 1}
-    - type: outaux
-      id: 172
-      parameters: {auxgain: 24, outgain: 27, stereo: 1}
-    - id: 226
-      parameters: {}
-      comment: Filter modulation
-    - type: loadnote
-      id: 219
-      parameters: {stereo: 0}
-    - type: send
-      id: 220
-      parameters: {amount: 124, port: 0, sendpop: 1, stereo: 0, target: 218, voice: 0}
+    - {id: 1, parameters: {}, comment: "Filter envelope: snaps open instantly, closes in ~120 ms = the stab"}
+    - {type: envelope, id: 10, parameters: {attack: 0, decay: 66, sustain: 24, release: 60, gain: 128, stereo: 0}}
+    - {type: send, id: 11, parameters: {amount: 100, port: 0, sendpop: 0, target: 61, stereo: 0}}
+    - {type: send, id: 12, parameters: {amount: 100, port: 0, sendpop: 1, target: 62, stereo: 0}}
+    - {id: 2, parameters: {}, comment: "Key tracking: higher notes open the filter more"}
+    - {type: loadnote, id: 13, parameters: {stereo: 0}}
+    - {type: send, id: 14, parameters: {amount: 92, port: 0, sendpop: 0, target: 61, stereo: 0}}
+    - {type: send, id: 15, parameters: {amount: 92, port: 0, sendpop: 1, target: 62, stereo: 0}}
+    - {id: 3, parameters: {}, comment: "Pitch scoop: starts ~1 st flat, settles in ~25 ms"}
+    - {type: envelope, id: 16, parameters: {attack: 0, decay: 52, sustain: 0, release: 40, gain: 128, stereo: 0}}
+    - {type: send, id: 17, parameters: {amount: 63, port: 0, sendpop: 0, target: 30, stereo: 0}}
+    - {type: send, id: 18, parameters: {amount: 63, port: 0, sendpop: 0, target: 31, stereo: 0}}
+    - {type: send, id: 19, parameters: {amount: 63, port: 0, sendpop: 1, target: 33, stereo: 0}}
+    - {id: 4, parameters: {}, comment: "Oscillators: 2 detuned stereo saws (mirrored L/R) + pulse for body"}
+    - {type: oscillator, id: 30, parameters: {type: 1, color: 128, transpose: 64, detune: 70, phase: 0, shape: 64, gain: 64, stereo: 1, unison: 1}}
+    - {type: oscillator, id: 31, parameters: {type: 1, color: 128, transpose: 64, detune: 56, phase: 40, shape: 64, gain: 64, stereo: 1, unison: 1}}
+    - {type: addp, id: 32, parameters: {stereo: 1}}
+    - {type: oscillator, id: 33, parameters: {type: 2, color: 44, transpose: 64, detune: 64, phase: 0, shape: 64, gain: 40, stereo: 0, unison: 0}}
+    - {type: pan, id: 34, parameters: {panning: 64, stereo: 0}}
+    - {type: addp, id: 35, parameters: {stereo: 1}}
+    - {type: distort, id: 36, parameters: {drive: 80, stereo: 1}}
+    - {id: 6, parameters: {}, comment: "Low cut, then 24 dB low-pass with a little bite; envelope + key tracking open it"}
+    - {type: filter, id: 60, parameters: {frequency: 18, resonance: 128, lowpass: 0, bandpass: 0, highpass: 1, stereo: 1}}
+    - {type: filter, id: 61, parameters: {frequency: 26, resonance: 90, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {type: filter, id: 62, parameters: {frequency: 26, resonance: 128, lowpass: 1, bandpass: 0, highpass: 0, stereo: 1}}
+    - {id: 7, parameters: {}, comment: "Amp: ~4 ms attack, ~250 ms decay to -6 dB, ~70 ms release"}
+    - {type: envelope, id: 70, parameters: {attack: 36, decay: 72, sustain: 64, release: 62, gain: 128, stereo: 1}}
+    - {type: mulp, id: 71, parameters: {stereo: 1}}
+    - {id: 8, parameters: {}, comment: "Output, with some aux send for the global reverb"}
+    - {type: outaux, id: 80, parameters: {outgain: 34, auxgain: 12, stereo: 1}}

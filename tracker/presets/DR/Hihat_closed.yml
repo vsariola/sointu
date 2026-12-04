@@ -1,28 +1,19 @@
 units:
     - type: envelope
       id: 1
-      parameters: {attack: 0, decay: 61, gain: 64, release: 0, stereo: 0, sustain: 0}
-    - type: envelope
-      id: 13
-      parameters: {attack: 28, decay: 60, gain: 64, release: 0, stereo: 0, sustain: 0}
-    - type: mulp
-      id: 14
-      parameters: {stereo: 0}
-    - type: noise
+      parameters: {attack: 0, decay: 64, gain: 90, release: 0, stereo: 0, sustain: 0}
+    - type: oscillator
       id: 2
-      parameters: {gain: 64, shape: 43, stereo: 0}
+      parameters: {color: 64, detune: 64, gain: 101, looplength: 9096, loopstart: 24, phase: 0, samplestart: 287100, shape: 64, stereo: 0, transpose: 76, type: 4, unison: 0}
     - type: mulp
-      id: 3
+      id: 1701
       parameters: {stereo: 0}
     - type: filter
-      id: 15
-      parameters: {bandpass: -1, frequency: 85, highpass: -1, lowpass: 0, resonance: 128, stereo: 0}
-    - type: filter
-      id: 4
-      parameters: {bandpass: -1, frequency: 97, highpass: 0, lowpass: 1, resonance: 80, stereo: 0}
+      id: 1713
+      parameters: {bandpass: 0, frequency: 95, highpass: 1, lowpass: 1, resonance: 128, stereo: 0}
     - type: pan
       id: 5
-      parameters: {panning: 80, stereo: 0}
+      parameters: {panning: 64, stereo: 0}
     - type: outaux
       id: 6
-      parameters: {auxgain: 6, outgain: 64, stereo: 1}
+      parameters: {auxgain: 25, outgain: 64, stereo: 1}

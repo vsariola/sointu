@@ -1,0 +1,143 @@
+comment: 'Crash (909-style, no samples). Suggested note: C-4'
+units:
+    - id: 1
+      parameters: {}
+      comment: 'Metal: 7 sine clusters (4-voice unison each = 28 partials) at the 909 cymbal partial regions, 1.6-4.4 kHz'
+    - type: oscillator
+      id: 1459
+      parameters: {color: 128, detune: 90, gain: 16, phase: 0, shape: 64, stereo: 0, transpose: 108, type: 0, unison: 3}
+    - type: oscillator
+      id: 1460
+      parameters: {color: 128, detune: 100, gain: 16, phase: 0, shape: 64, stereo: 0, transpose: 111, type: 0, unison: 3}
+    - type: addp
+      id: 1461
+      parameters: {stereo: 0}
+    - type: oscillator
+      id: 1462
+      parameters: {color: 128, detune: 90, gain: 13, phase: 0, shape: 64, stereo: 0, transpose: 115, type: 0, unison: 3}
+    - type: addp
+      id: 1463
+      parameters: {stereo: 0}
+    - type: oscillator
+      id: 15
+      parameters: {color: 128, detune: 100, gain: 16, phase: 0, shape: 64, stereo: 0, transpose: 117, type: 0, unison: 3}
+    - type: addp
+      id: 16
+      parameters: {stereo: 0}
+    - type: oscillator
+      id: 17
+      parameters: {color: 128, detune: 100, gain: 16, phase: 0, shape: 64, stereo: 0, transpose: 120, type: 0, unison: 3}
+    - type: addp
+      id: 18
+      parameters: {stereo: 0}
+    - type: oscillator
+      id: 19
+      parameters: {color: 128, detune: 90, gain: 11, phase: 0, shape: 64, stereo: 0, transpose: 123, type: 0, unison: 3}
+    - type: addp
+      id: 1464
+      parameters: {stereo: 0}
+    - type: oscillator
+      id: 1465
+      parameters: {color: 128, detune: 90, gain: 14, phase: 0, shape: 64, stereo: 0, transpose: 125, type: 0, unison: 3}
+    - type: addp
+      id: 1466
+      parameters: {stereo: 0}
+    - id: 2
+      parameters: {}
+      comment: 'Noise: floor between partials (~2.8 kHz), resonant ~6.6 kHz partial, air (>7 kHz)'
+    - type: noise
+      id: 1467
+      parameters: {gain: 128, shape: 64, stereo: 0}
+    - type: filter
+      id: 1468
+      parameters: {bandpass: 1, frequency: 128, highpass: -1, lowpass: 0, resonance: 128, stereo: 0}
+    - type: dbgain
+      id: 1469
+      parameters: {decibels: 71, stereo: 0}
+    - type: addp
+      id: 1470
+      parameters: {stereo: 0}
+    - type: noise
+      id: 1471
+      parameters: {gain: 24, shape: 64, stereo: 0}
+    - type: filter
+      id: 1472
+      parameters: {bandpass: 1, frequency: 122, highpass: 0, lowpass: 0, resonance: 12, stereo: 0}
+    - type: addp
+      id: 1473
+      parameters: {stereo: 0}
+    - type: noise
+      id: 1474
+      parameters: {gain: 2, shape: 64, stereo: 0}
+    - type: filter
+      id: 1475
+      parameters: {bandpass: 0, frequency: 128, highpass: 1, lowpass: 0, resonance: 128, stereo: 0}
+    - type: filter
+      id: 1476
+      parameters: {bandpass: 0, frequency: 128, highpass: 1, lowpass: 0, resonance: 128, stereo: 0}
+    - type: addp
+      id: 1477
+      parameters: {stereo: 0}
+    - id: 3
+      parameters: {}
+      comment: 'Wash envelope: swells in ~40 ms, fades by ~0.9 s'
+    - type: envelope
+      id: 1478
+      parameters: {attack: 58, decay: 80, gain: 128, release: 80, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 1479
+      parameters: {stereo: 0}
+    - id: 1480
+      parameters: {}
+      comment: 'Body: band-passed NOISE ~250 Hz (not tonal), blooms in ~30 ms'
+    - type: noise
+      id: 1481
+      parameters: {gain: 128, shape: 64, stereo: 0}
+    - type: filter
+      id: 36
+      parameters: {bandpass: 1, frequency: 24, highpass: 0, lowpass: 0, resonance: 128, stereo: 0}
+    - type: dbgain
+      id: 1482
+      parameters: {decibels: 64, stereo: 0}
+    - type: envelope
+      id: 37
+      parameters: {attack: 64, decay: 64, gain: 40, release: 74, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 38
+      parameters: {stereo: 0}
+    - type: addp
+      id: 40
+      parameters: {stereo: 0}
+    - id: 1483
+      parameters: {}
+      comment: 'Stick transient: ~30 ms noise burst around 600 Hz'
+    - type: noise
+      id: 41
+      parameters: {gain: 128, shape: 64, stereo: 0}
+    - type: filter
+      id: 1484
+      parameters: {bandpass: 1, frequency: 42, highpass: 0, lowpass: 0, resonance: 64, stereo: 0}
+    - type: dbgain
+      id: 43
+      parameters: {decibels: 73, stereo: 0}
+    - type: envelope
+      id: 1485
+      parameters: {attack: 0, decay: 60, gain: 128, release: 60, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 1486
+      parameters: {stereo: 0}
+    - type: addp
+      id: 1487
+      parameters: {stereo: 0}
+    - id: 1488
+      parameters: {}
+      comment: 909 grit + output
+    - type: filter
+      id: 1490
+      parameters: {bandpass: 0, frequency: 30, highpass: 1, lowpass: 0, resonance: 128, stereo: 0}
+    - type: pan
+      id: 1491
+      parameters: {panning: 64, stereo: 0}
+    - type: out
+      id: 1492
+      parameters: {gain: 40, stereo: 1}

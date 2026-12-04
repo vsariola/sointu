@@ -1,0 +1,60 @@
+comment: 'Tropical house marimba pluck: sine + 4th partial (+2 oct) + mallet click, dotted-8th/quarter BPM delay. Try C-5..C-6'
+units:
+    - id: 1740
+      parameters: {}
+      comment: Fundamental (~0.3 s)
+    - type: envelope
+      id: 1741
+      parameters: {attack: 8, decay: 72, gain: 128, release: 64, stereo: 0, sustain: 0}
+    - type: oscillator
+      id: 1742
+      parameters: {color: 128, detune: 64, gain: 128, phase: 0, shape: 64, stereo: 0, transpose: 64, type: 0}
+    - type: mulp
+      id: 1743
+      parameters: {stereo: 0}
+    - id: 1744
+      parameters: {}
+      comment: Marimba 4th partial (+24 st), dies faster = the 'wooden' bite
+    - type: envelope
+      id: 1745
+      parameters: {attack: 0, decay: 60, gain: 128, release: 56, stereo: 0, sustain: 0}
+    - type: oscillator
+      id: 1746
+      parameters: {color: 128, detune: 64, gain: 45, phase: 0, shape: 64, stereo: 0, transpose: 88, type: 0}
+    - type: mulp
+      id: 1747
+      parameters: {stereo: 0}
+    - type: addp
+      id: 23
+      parameters: {stereo: 0}
+    - id: 1748
+      parameters: {}
+      comment: Mallet click
+    - type: noise
+      id: 1749
+      parameters: {gain: 128, shape: 64, stereo: 0}
+    - type: filter
+      id: 31
+      parameters: {bandpass: 1, frequency: 80, highpass: 0, lowpass: 0, resonance: 90, stereo: 0}
+    - type: envelope
+      id: 32
+      parameters: {attack: 0, decay: 38, gain: 60, release: 38, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 33
+      parameters: {stereo: 0}
+    - type: addp
+      id: 34
+      parameters: {stereo: 0}
+    - id: 4
+      parameters: {}
+      comment: 'Stereo BPM delay: L dotted 1/8, R 1/4'
+    - type: pan
+      id: 1750
+      parameters: {panning: 64, stereo: 0}
+    - type: delay
+      id: 1751
+      parameters: {damp: 80, dry: 128, feedback: 72, notetracking: 2, pregain: 56, stereo: 1}
+      varargs: [36, 48]
+    - type: outaux
+      id: 1752
+      parameters: {auxgain: 13, outgain: 100, stereo: 1}

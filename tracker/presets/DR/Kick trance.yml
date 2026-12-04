@@ -1,0 +1,65 @@
+comment: 'Trance EDM kick: sine with 2-stage pitch sweep (fast click drop + body glide), drive for knock, bright click layer, mono. Tail is tuned by the note, 1 oct below it: A-3 = 55 Hz, C-4 = 65 Hz. Note length does not matter.'
+units:
+    - id: 1
+      parameters: {}
+      comment: 'Pitch sweep stage 1: +48 st falling in ~5 ms (the ''tick'' into the kick)'
+    - type: envelope
+      id: 1770
+      parameters: {attack: 0, decay: 43, gain: 128, release: 44, stereo: 0, sustain: 0}
+    - type: send
+      id: 1771
+      parameters: {amount: 88, port: 0, sendpop: 1, stereo: 0, target: 1774}
+    - id: 2
+      parameters: {}
+      comment: 'Pitch sweep stage 2: +24 st gliding down over ~70 ms (the ''boom'' of the body)'
+    - type: envelope
+      id: 1772
+      parameters: {attack: 0, decay: 62, gain: 128, release: 62, stereo: 0, sustain: 0}
+    - type: send
+      id: 1773
+      parameters: {amount: 76, port: 0, sendpop: 1, stereo: 0, target: 1774}
+    - id: 3
+      parameters: {}
+      comment: 'Body: sine 1 oct below the note, ~0.33 s, driven for upper harmonics (''knock'' on small speakers)'
+    - type: oscillator
+      id: 1774
+      parameters: {color: 128, detune: 64, gain: 128, phase: 0, shape: 64, stereo: 0, transpose: 52, type: 0}
+    - type: envelope
+      id: 1775
+      parameters: {attack: 0, decay: 68, gain: 128, release: 74, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 32
+      parameters: {stereo: 0}
+    - type: dbgain
+      id: 33
+      parameters: {decibels: 74, stereo: 0}
+    - type: distort
+      id: 34
+      parameters: {drive: 97, stereo: 0}
+    - id: 1776
+      parameters: {}
+      comment: 'Click: ~2 ms high-passed noise tick (the trance ''snap'' at ~3-6 kHz)'
+    - type: noise
+      id: 40
+      parameters: {gain: 128, shape: 73, stereo: 0}
+    - type: envelope
+      id: 42
+      parameters: {attack: 0, decay: 38, gain: 80, release: 38, stereo: 0, sustain: 0}
+    - type: mulp
+      id: 43
+      parameters: {stereo: 0}
+    - type: addp
+      id: 44
+      parameters: {stereo: 0}
+    - id: 5
+      parameters: {}
+      comment: 'Clean-up: DC/sub-rumble cut ~25 Hz, mono out'
+    - type: filter
+      id: 50
+      parameters: {bandpass: 0, frequency: 9, highpass: 1, lowpass: 0, resonance: 128, stereo: 0}
+    - type: pan
+      id: 1777
+      parameters: {panning: 64, stereo: 0}
+    - type: out
+      id: 1778
+      parameters: {gain: 64, stereo: 1}
