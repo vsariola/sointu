@@ -60,22 +60,22 @@ jobs:
             asmnasm: /home/runner/nasm/nasm
             output: sointu-compile
             params: cmd/sointu-compile/main.go
-            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev libx11-xcb-dev libxcursor-dev libxfixes-dev
+            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev alsa-ucm-conf libx11-xcb-dev libxcursor-dev libxfixes-dev
           - os: ubuntu-latest
             asmnasm: /home/runner/nasm/nasm
             output: sointu-track
             params: -tags=native cmd/sointu-track/main.go
-            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev libx11-xcb-dev libxcursor-dev libxfixes-dev
+            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev alsa-ucm-conf libx11-xcb-dev libxcursor-dev libxfixes-dev
           - os: ubuntu-latest
             asmnasm: /home/runner/nasm/nasm
             output: sointu-vsti.so
             params: -buildmode=c-shared -tags="plugin,native" ./cmd/sointu-vsti/
-            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev libx11-xcb-dev libxcursor-dev libxfixes-dev
+            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev alsa-ucm-conf libx11-xcb-dev libxcursor-dev libxfixes-dev
           - os: ubuntu-latest
             asmnasm: /home/runner/nasm/nasm
             output: sointu-play
             params: cmd/sointu-play/main.go
-            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev libx11-xcb-dev libxcursor-dev libxfixes-dev
+            packages: libegl-dev libvulkan-dev libxkbcommon-x11-dev libwayland-dev libasound2-dev alsa-ucm-conf libx11-xcb-dev libxcursor-dev libxfixes-dev
           - os: macos-latest
             asmnasm: /Users/runner/nasm/nasm
             output: sointu-compile
