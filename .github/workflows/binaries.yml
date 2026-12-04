@@ -107,11 +107,11 @@ jobs:
       with:
         go-version: '>=1.23.8 <1.23.9'
     - uses: ilammy/setup-nasm@v1.5.1
-    - uses: awalsh128/cache-apt-pkgs-action@latest
-      with:
-        packages: ${{ matrix.config.packages }}
-        version: 1.0
+    - name: Install Linux packages
       if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ${{ matrix.config.packages }}
     - name: Build library
       env:
         ASM_NASM: ${{ matrix.config.asmnasm }}        
