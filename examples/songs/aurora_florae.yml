@@ -58,22 +58,22 @@ patch:
       units:
         - type: oscillator
           id: 136
-          parameters: {attack: 64, color: 128, decay: 64, detune: 69, gain: 4, lfo: 1, phase: 29, release: 64, shape: 64, stereo: 0, sustain: 64, transpose: 88, type: 0, unison: 0}
+          parameters: {color: 128, detune: 69, gain: 4, lfo: 1, phase: 29, shape: 64, stereo: 0, transpose: 88, type: 0, unison: 0}
         - type: send
           id: 137
-          parameters: {amount: 65, color: 64, detune: 64, gain: 64, phase: 0, port: 0, sendpop: 0, shape: 64, stereo: 0, target: 131, transpose: 64, type: 0, unit: 0, voice: 0}
+          parameters: {amount: 65, port: 0, sendpop: 0, stereo: 0, target: 131, voice: 0}
         - type: send
           id: 152
-          parameters: {amount: 65, port: 0, sendpop: 1, stereo: 0, target: 131, unit: 0, voice: 0}
+          parameters: {amount: 65, port: 0, sendpop: 1, stereo: 0, target: 131, voice: 0}
         - type: oscillator
           id: 150
-          parameters: {color: 125, damp: 0, detune: 72, dry: 128, feedback: 96, gain: 64, notetracking: 2, phase: 89, pregain: 40, shape: 91, stereo: 1, transpose: 73, type: 1, unison: 3}
+          parameters: {color: 125, detune: 72, gain: 64, phase: 89, shape: 91, stereo: 1, transpose: 73, type: 1, unison: 3}
         - type: oscillator
           id: 131
-          parameters: {color: 119, detune: 58, gain: 64, panning: 64, phase: 16, shape: 88, stereo: 1, transpose: 85, type: 1, unison: 3}
+          parameters: {color: 119, detune: 58, gain: 64, phase: 16, shape: 88, stereo: 1, transpose: 85, type: 1, unison: 3}
         - type: addp
           id: 151
-          parameters: {auxgain: 64, outgain: 64, stereo: 1}
+          parameters: {stereo: 1}
         - type: envelope
           id: 130
           parameters: {attack: 70, decay: 74, gain: 64, release: 83, stereo: 1, sustain: 116}
@@ -82,7 +82,7 @@ patch:
           parameters: {stereo: 1}
         - type: filter
           id: 140
-          parameters: {bandpass: 0, frequency: 84, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 116, stereo: 1}
+          parameters: {bandpass: 0, frequency: 84, highpass: 0, lowpass: 1, resonance: 116, stereo: 1}
         - type: pan
           id: 134
           parameters: {panning: 64, stereo: 1}
@@ -94,10 +94,10 @@ patch:
       units:
         - type: envelope
           id: 37
-          parameters: {attack: 0, channel: 2, decay: 64, gain: 64, release: 64, stereo: 0, sustain: 0}
+          parameters: {attack: 0, decay: 64, gain: 64, release: 64, stereo: 0, sustain: 0}
         - type: send
           id: 38
-          parameters: {amount: 120, damp: 64, dry: 128, feedback: 125, notetracking: 0, port: 0, pregain: 40, sendpop: 1, stereo: 0, target: 40, unit: 0, voice: 0}
+          parameters: {amount: 120, port: 0, sendpop: 1, stereo: 0, target: 40, voice: 0}
         - type: envelope
           id: 39
           parameters: {attack: 10, decay: 69, gain: 64, release: 64, stereo: 0, sustain: 0}
@@ -114,7 +114,7 @@ patch:
           parameters: {attack: 0, decay: 57, gain: 64, release: 64, stereo: 0, sustain: 0}
         - type: send
           id: 43
-          parameters: {amount: 124, port: 0, sendpop: 1, stereo: 0, target: 45, unit: 0, voice: 0}
+          parameters: {amount: 124, port: 0, sendpop: 1, stereo: 0, target: 45, voice: 0}
         - type: envelope
           id: 44
           parameters: {attack: 0, decay: 63, gain: 64, release: 64, stereo: 0, sustain: 0}
@@ -150,7 +150,7 @@ patch:
           parameters: {}
         - type: filter
           id: 57
-          parameters: {bandpass: 0, frequency: 80, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 64, stereo: 0}
+          parameters: {bandpass: 0, frequency: 80, highpass: 0, lowpass: 1, resonance: 64, stereo: 0}
         - id: 58
           parameters: {}
         - type: pan
@@ -167,7 +167,7 @@ patch:
           parameters: {attack: 0, decay: 56, gain: 64, release: 64, stereo: 0, sustain: 0}
         - type: send
           id: 88
-          parameters: {amount: 112, port: 0, sendpop: 1, stereo: 0, target: 87, unit: 0, voice: 0}
+          parameters: {amount: 112, port: 0, sendpop: 1, stereo: 0, target: 87, voice: 0}
         - type: envelope
           id: 94
           parameters: {attack: 33, decay: 63, gain: 64, release: 0, stereo: 0, sustain: 0}
@@ -184,7 +184,7 @@ patch:
           parameters: {gain: 25, shape: 128, stereo: 0}
         - type: filter
           id: 129
-          parameters: {bandpass: 1, frequency: 74, highpass: 0, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 64, stereo: 0}
+          parameters: {bandpass: 1, frequency: 74, highpass: 0, lowpass: 0, resonance: 64, stereo: 0}
         - type: envelope
           id: 97
           parameters: {attack: 44, decay: 62, gain: 64, release: 0, stereo: 0, sustain: 0}
@@ -212,7 +212,7 @@ patch:
           parameters: {attack: 0, decay: 62, gain: 64, release: 64, stereo: 0, sustain: 0}
         - type: send
           id: 102
-          parameters: {amount: 84, port: 0, sendpop: 1, stereo: 0, target: 104, unit: 0, voice: 0}
+          parameters: {amount: 84, port: 0, sendpop: 1, stereo: 0, target: 104, voice: 0}
         - type: envelope
           id: 103
           parameters: {attack: 0, decay: 57, gain: 64, release: 64, stereo: 0, sustain: 0}
@@ -240,10 +240,10 @@ patch:
           parameters: {}
         - type: filter
           id: 112
-          parameters: {bandpass: 0, frequency: 116, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 123, stereo: 0}
+          parameters: {bandpass: 0, frequency: 116, highpass: 1, lowpass: 0, resonance: 123, stereo: 0}
         - type: filter
           id: 127
-          parameters: {bandpass: 0, frequency: 128, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 64, stereo: 0}
+          parameters: {bandpass: 0, frequency: 128, highpass: 0, lowpass: 1, resonance: 64, stereo: 0}
         - id: 113
           parameters: {}
         - type: pan
@@ -275,10 +275,10 @@ patch:
           parameters: {attack: 5, decay: 79, gain: 64, release: 64, stereo: 0, sustain: 64}
         - type: send
           id: 123
-          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 124, unit: 0, voice: 0}
+          parameters: {amount: 128, port: 0, sendpop: 1, stereo: 0, target: 124, voice: 0}
         - type: filter
           id: 124
-          parameters: {bandpass: 0, frequency: 18, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
+          parameters: {bandpass: 0, frequency: 18, highpass: 0, lowpass: 1, resonance: 128, stereo: 0}
         - type: pan
           id: 120
           parameters: {panning: 64, stereo: 0}
@@ -293,7 +293,7 @@ patch:
           parameters: {color: 74, detune: 73, gain: 64, lfo: 0, phase: 19, shape: 119, stereo: 0, transpose: 64, type: 1, unison: 0}
         - type: send
           id: 171
-          parameters: {amount: 66, port: 6, sendpop: 1, stereo: 0, target: 165, unit: 0, voice: 0}
+          parameters: {amount: 66, port: 6, sendpop: 1, stereo: 0, target: 165, voice: 0}
         - type: oscillator
           id: 165
           parameters: {color: 84, detune: 40, gain: 64, phase: 44, shape: 123, stereo: 0, transpose: 64, type: 1, unison: 3}
@@ -311,10 +311,10 @@ patch:
           parameters: {attack: 16, decay: 74, gain: 64, release: 74, stereo: 0, sustain: 0}
         - type: send
           id: 174
-          parameters: {amount: 95, port: 0, sendpop: 1, stereo: 0, target: 172, unit: 0, voice: 0}
+          parameters: {amount: 95, port: 0, sendpop: 1, stereo: 0, target: 172, voice: 0}
         - type: filter
           id: 172
-          parameters: {bandpass: 0, frequency: 11, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 89, stereo: 0}
+          parameters: {bandpass: 0, frequency: 11, highpass: 0, lowpass: 1, resonance: 89, stereo: 0}
         - type: pan
           id: 168
           parameters: {panning: 64, stereo: 0}
@@ -338,13 +338,13 @@ patch:
           parameters: {color: 128, detune: 64, gain: 64, lfo: 1, phase: 0, shape: 64, stereo: 0, transpose: 42, type: 0}
         - type: send
           id: 194
-          parameters: {amount: 66, port: 0, sendpop: 1, stereo: 0, target: 192, unit: 0, voice: 0}
+          parameters: {amount: 66, port: 0, sendpop: 1, stereo: 0, target: 192, voice: 0}
         - type: filter
           id: 192
-          parameters: {bandpass: 0, frequency: 28, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 15, stereo: 1}
+          parameters: {bandpass: 0, frequency: 28, highpass: 0, lowpass: 1, resonance: 15, stereo: 1}
         - type: filter
           id: 195
-          parameters: {bandpass: 0, frequency: 31, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 57, stereo: 1}
+          parameters: {bandpass: 0, frequency: 31, highpass: 1, lowpass: 0, resonance: 57, stereo: 1}
         - type: pan
           id: 186
           parameters: {panning: 64, stereo: 1}

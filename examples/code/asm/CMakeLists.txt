@@ -21,7 +21,7 @@ function(add_asm_example identifier songfile architecture sizeof_void_ptr window
 			${songprefix}_${architecture}.h
 			${songprefix}_${architecture}.inc
 		COMMENT
-			"Compiling ${PROJECT_SOURCE_DIR}/examples/patches/physics-girl-st.yml..."
+'			"Compiling ${PROJECT_SOURCE_DIR}/examples/songs/physics-girl-st.yml..."
 	)
 
 	# Platform dependent options
