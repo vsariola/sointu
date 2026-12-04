@@ -18,16 +18,16 @@ units:
       varargs: [470, 980, 1500, 530, 1060, 1440]
     - id: 2
       parameters: {}
-      comment: 'Tail: swells in under the last claps (~40 ms), decays ~0.4 s; release = decay so note length does not matter'
+      comment: 'Tail: swells in under the last claps (~40 ms), decays ~0.4 s; release = decay so note length does not matter. Mono envelope drives the noise gain via send (send amount = tail level) to keep the stack at 4'
     - type: envelope
       id: 1743
-      parameters: {attack: 58, decay: 76, gain: 56, release: 76, stereo: 1, sustain: 0}
+      parameters: {attack: 58, decay: 76, gain: 128, release: 76, stereo: 0, sustain: 0}
+    - type: send
+      id: 1745
+      parameters: {amount: 92, port: 1, sendpop: 1, target: 1744}
     - type: noise
       id: 1744
-      parameters: {gain: 128, shape: 64, stereo: 1}
-    - type: mulp
-      id: 1745
-      parameters: {stereo: 1}
+      parameters: {gain: 0, shape: 64, stereo: 1}
     - type: addp
       id: 23
       parameters: {stereo: 1}
