@@ -201,13 +201,21 @@
 ;;------------------------------------------------------------------------------
 ;; "Entry point" for the player
 ;;------------------------------------------------------------------------------
+{{- if .Streaming}}
+;; Streaming: nothing is rendered on instantiation. Each r() call renders one row
+;; and returns the output pointer; keep calling it until the pointer reaches s+l.
+(func $render (export "r") (result i32)
+{{- else}}
 (start $render) ;; we run render automagically when the module is instantiated
 
 (func $render (param)
+{{- end}}
 {{- if  .Output16Bit }} (local $channel i32) {{- end }}
+{{- if not .Streaming}}
     loop $pattern_loop
         (global.set $row (i32.const 0))
         loop $row_loop
+{{- end}}
             (call $su_update_voices)
             (global.set $sample (i32.const 0))
             loop $sample_loop
@@ -229,12 +237,22 @@
                 (global.set $globaltick (i32.add (global.get $globaltick) (i32.const 1)))
                 (br_if $sample_loop (i32.lt_s (global.get $sample) (i32.const {{.Song.SamplesPerRow}})))
             end
+{{- if .Streaming}}
+            (global.set $row (i32.rem_u (i32.add (global.get $row) (i32.const 1)) (i32.const {{.PatternLength}})))
+            (global.set $pattern (i32.add (global.get $pattern) (i32.eqz (global.get $row)))) ;; next pattern when row wraps to 0
+{{- if .HasOp "speed"}}
+            (select (i32.const {{index .Labels "su_outputend"}}) (global.get $outputBufPtr) (i32.eq (global.get $pattern) (i32.const {{.SequenceLength}}))) ;; speed changes row lengths: report the end once all rows are done
+{{- else}}
+            (global.get $outputBufPtr)
+{{- end}}
+{{- else}}
             (global.set $row (i32.add (global.get $row) (i32.const 1)))
             (br_if $row_loop (i32.lt_s (global.get $row) (i32.const {{.PatternLength}})))
         end
         (global.set $pattern (i32.add (global.get $pattern) (i32.const 1)))
         (br_if $pattern_loop (i32.lt_s (global.get $pattern) (i32.const {{.SequenceLength}})))
     end
+{{- end}}
 )
 
 {{- if ne .VoiceTrackBitmask 0}}

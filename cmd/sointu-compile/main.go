@@ -44,6 +44,7 @@ func main() {
 	targetArch := flag.String("arch", runtime.GOARCH, "Target architecture. Defaults to OS architecture. Possible values: 386, amd64, wasm")
 	output16bit := flag.Bool("i", false, "Compiled song should output 16-bit integers, instead of floats.")
 	targetOs := flag.String("os", runtime.GOOS, "Target OS. Defaults to current OS. Possible values: windows, darwin, linux. Anything else exits with error code. Ignored when targeting wasm.")
+	streaming := flag.Bool("p", false, "wasm only: do not render when instantiated; instead export r() that renders one row per call and returns the output pointer, for progressive playback.")
 	versionFlag := flag.Bool("v", false, "Print version.")
 	flag.Usage = printUsage
 	flag.Parse()
@@ -77,6 +78,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, `error creating compiler: %v`, err)
 			os.Exit(1)
 		}
+		comp.Streaming = *streaming
 	}
 	output := func(filename string, extension string, contents []byte) error {
 		if *stdout {
